@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root {
+  --background: 248, 250, 252;
+  /* #f8fafc */
+  --foreground: 15, 23, 42;
+  /* #0f172a */
+  --primary: 37, 99, 235;
+  /* #2563eb */
+  --primary-foreground: 255, 255, 255;
+  --card: 255, 255, 255;
+  --card-foreground: 15, 23, 42;
+  --accent: 241, 245, 249;
+  /* #f1f5f9 */
+  --accent-foreground: 15, 23, 42;
+  --border: 226, 232, 240;
+  /* #e2e8f0 */
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 9, 15, 28;
+  /* Dark slate */
+  --foreground: 248, 250, 252;
+  /* #f8fafc */
+  --primary: 59, 130, 246;
+  /* #3b82f6 */
+  --primary-foreground: 255, 255, 255;
+  --card: 17, 24, 39;
+  /* Gray-900 */
+  --card-foreground: 248, 250, 252;
+  --accent: 31, 41, 55;
+  /* Gray-800 */
+  --accent-foreground: 248, 250, 252;
+  --border: 31, 41, 55;
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  overflow-x: hidden;
+}
+
+/* Premium glassmorphic utility cards */
+.glass-card {
+  background: rgba(var(--card), 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(var(--border), 0.5);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary), 0.1), 0 8px 10px -6px rgba(var(--primary), 0.1);
+  border-color: rgba(var(--primary), 0.3);
+}
+
+/* Premium scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--border), 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--primary), 0.5);
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .7;
+  }
+}
