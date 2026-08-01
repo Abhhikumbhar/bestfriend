@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprises — Paylee &amp; Me</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <canvas id="aurora-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+  <div class="hearts-field"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span class="dot"></span> Paylee &amp; Me</a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html" data-transition>Home</a></li>
+      <li><a href="memories.html" data-transition>Memories</a></li>
+      <li><a href="journey.html" data-transition>Our Journey</a></li>
+      <li><a href="letter.html" data-transition>Letter</a></li>
+      <li><a href="surprises.html" data-transition>Surprises</a></li>
+      <li><a href="music.html" data-transition>Music</a></li>
+      <li><a href="wishes.html" data-transition>Wishes</a></li>
+      <li><a href="final.html" data-transition>Forever</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-hero">
+    <p class="eyebrow reveal in">Page 05</p>
+    <h1 class="section-title reveal in">A Few <span class="grad">Surprises</span></h1>
+    <p class="section-sub reveal in" style="margin:0 auto;">Tap each card. Just for you, Paylee.</p>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-inner">
+      <div class="surprise-grid" id="surprise-grid">
+        <div class="surprise-card glass" data-action="gift">
+          <i class="fa-solid fa-gift"></i>
+          <h3>Gift Box</h3>
+          <p>Open me</p>
+          <div class="surprise-note">A promise: to always show up for you. 🎁</div>
+        </div>
+        <div class="surprise-card glass" data-action="heart">
+          <i class="fa-solid fa-heart-circle-bolt"></i>
+          <h3>Heart Explosion</h3>
+          <p>Tap for love</p>
+          <div class="surprise-note">Consider yourself hugged. ❤️</div>
+        </div>
+        <div class="surprise-card glass" data-action="confetti">
+          <i class="fa-solid fa-champagne-glasses"></i>
+          <h3>Confetti</h3>
+          <p>Celebrate us</p>
+          <div class="surprise-note">Happy Friendship Day! 🎉</div>
+        </div>
+        <div class="surprise-card glass" data-action="fireworks">
+          <i class="fa-solid fa-sparkles"></i>
+          <h3>Fireworks</h3>
+          <p>Light it up</p>
+          <div class="surprise-note">You deserve the whole sky lighting up. ✨</div>
+        </div>
+        <div class="surprise-card glass" data-action="secret">
+          <i class="fa-solid fa-lock"></i>
+          <h3>Secret Message</h3>
+          <p>Unlock it</p>
+          <div class="surprise-note">You're the best decision my social life ever made.</div>
+        </div>
+        <div class="surprise-card glass" data-action="rain">
+          <i class="fa-solid fa-cloud-showers-heavy"></i>
+          <h3>Heart Rain</h3>
+          <p>Make it pour</p>
+          <div class="surprise-note">Let it rain a little extra love today. 💜</div>
+        </div>
+      </div>
+
+      <h2 class="section-title reveal" style="font-size:clamp(24px,3vw,32px); margin-top:100px;">Flip a <span class="grad">Memory</span></h2>
+      <div class="tag-row" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:20px; margin-top:34px;">
+        <div class="flip-card reveal" data-flip>
+          <div class="flip-inner">
+            <div class="flip-face flip-front glass"><h3 style="font-family:var(--font-display);">Memory 01</h3></div>
+            <div class="flip-face flip-back">That one trip we almost missed the bus for.</div>
+          </div>
+        </div>
+        <div class="flip-card reveal" data-flip>
+          <div class="flip-inner">
+            <div class="flip-face flip-front glass"><h3 style="font-family:var(--font-display);">Memory 02</h3></div>
+            <div class="flip-face flip-back">The 2am call that turned into a 3-hour conversation.</div>
+          </div>
+        </div>
+        <div class="flip-card reveal" data-flip>
+          <div class="flip-inner">
+            <div class="flip-face flip-front glass"><h3 style="font-family:var(--font-display);">Memory 03</h3></div>
+            <div class="flip-face flip-back">The joke that still makes no sense to anyone else.</div>
+          </div>
+        </div>
+        <div class="flip-card reveal" data-flip>
+          <div class="flip-inner">
+            <div class="flip-face flip-front glass"><h3 style="font-family:var(--font-display);">Memory 04</h3></div>
+            <div class="flip-face flip-back">The time you showed up without even having to ask.</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title reveal" style="font-size:clamp(24px,3vw,32px); margin-top:100px;">Pop a <span class="grad">Balloon</span></h2>
+      <p class="section-sub reveal" style="margin:10px 0 0;">Each one is hiding a little wish for you.</p>
+      <div class="balloon-field" id="balloon-field"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-mark">Made with ❤️ for Paylee</div>
+    <div class="footer-sub"><b>4</b> beautiful years of friendship — forever friends.</div>
+  </footer>
+
+  <div class="music-player glass">
+    <div class="disc" title="Play / pause"></div>
+    <div class="mp-info"><div class="mp-title">Our Song</div><div class="mp-bar"><div class="mp-bar-fill"></div></div></div>
+  </div>
+  <audio id="bg-audio" loop preload="none"><source src="audio/song.mp3" type="audio/mpeg"></audio>
+
+<script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('.surprise-card').forEach(card=>{
+    card.addEventListener('click', (e)=>{
+      const action = card.dataset.action;
+      card.classList.add('revealed');
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width/2, cy = rect.top + rect.height/2;
+      switch(action){
+        case 'gift': PayleeFX.heartBurst(cx,cy); break;
+        case 'heart': PayleeFX.heartBurst(e.clientX, e.clientY); break;
+        case 'confetti': PayleeFX.confetti(); break;
+        case 'fireworks': PayleeFX.fireworks(); break;
+        case 'secret': PayleeFX.heartBurst(cx,cy); break;
+        case 'rain': PayleeFX.confetti({count:60}); break;
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-flip]').forEach(card=>{
+    card.addEventListener('click', ()=> card.classList.toggle('flipped'));
+  });
+
+  const colors = ['#EC4899','#9333EA','#38BDF8','#F472B6','#7C3AED'];
+  const field = document.getElementById('balloon-field');
+  const positions = [6,20,34,48,62,76,90];
+  positions.forEach((left,i)=>{
+    const b = document.createElement('div');
+    b.className = 'balloon';
+    b.style.left = left+'%';
+    b.style.background = `radial-gradient(circle at 35% 25%, #fff2, transparent 40%), ${colors[i % colors.length]}`;
+    b.style.animation = `float-balloon ${4+Math.random()*2}s ease-in-out infinite`;
+    b.style.animationDelay = (Math.random()*2)+'s';
+    b.addEventListener('click', ()=>{
+      if(b.classList.contains('popped')) return;
+      b.classList.add('popped');
+      const rect = b.getBoundingClientRect();
+      PayleeFX.heartBurst(rect.left+rect.width/2, rect.top+rect.height/2);
+    });
+    field.appendChild(b);
+  });
+  const styleTag = document.createElement('style');
+  styleTag.textContent = `@keyframes float-balloon{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}`;
+  document.head.appendChild(styleTag);
+</script>
+</body>
+</html>

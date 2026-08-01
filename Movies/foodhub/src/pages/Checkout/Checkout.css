@@ -1,0 +1,115 @@
+.fh-checkout {
+  padding: 2.5rem 0 4rem;
+}
+
+.fh-checkout__title {
+  font-size: 1.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.fh-checkout__layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.fh-checkout__form {
+  padding: 2rem;
+}
+
+.fh-form-group {
+  margin-bottom: 1.4rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.fh-form-group label,
+.fh-form-group__label-text {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+  color: var(--surface-text);
+}
+
+.fh-input {
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  background: var(--surface-bg);
+  color: var(--surface-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  resize: vertical;
+}
+.fh-input:focus {
+  outline: none;
+  border-color: var(--color-mango);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.15);
+}
+.fh-input--error {
+  border-color: var(--color-chili);
+}
+
+.fh-form-error {
+  color: var(--color-chili);
+  font-size: 0.78rem;
+  margin-top: 0.3rem;
+}
+
+.fh-payment-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.fh-payment-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.85rem 0.5rem;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  background: var(--surface-bg);
+  color: var(--surface-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.fh-payment-option:hover { border-color: var(--color-mango); }
+.fh-payment-option--active {
+  border-color: var(--color-mango);
+  background: rgba(255, 107, 53, 0.08);
+  color: var(--color-mango-dark);
+}
+.fh-payment-option__icon { font-size: 1.4rem; }
+
+.fh-checkout__submit {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.fh-checkout__back {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--surface-muted);
+}
+.fh-checkout__back:hover { color: var(--color-mango-dark); }
+
+@media (max-width: 900px) {
+  .fh-checkout__layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .fh-payment-options {
+    grid-template-columns: 1fr;
+  }
+}

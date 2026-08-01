@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Letter — Paylee &amp; Me</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <canvas id="aurora-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+  <div class="hearts-field"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span class="dot"></span> Paylee &amp; Me</a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html" data-transition>Home</a></li>
+      <li><a href="memories.html" data-transition>Memories</a></li>
+      <li><a href="journey.html" data-transition>Our Journey</a></li>
+      <li><a href="letter.html" data-transition>Letter</a></li>
+      <li><a href="surprises.html" data-transition>Surprises</a></li>
+      <li><a href="music.html" data-transition>Music</a></li>
+      <li><a href="wishes.html" data-transition>Wishes</a></li>
+      <li><a href="final.html" data-transition>Forever</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-hero" style="padding-bottom:20px;">
+    <p class="eyebrow reveal in">Page 04</p>
+    <h1 class="section-title reveal in">A Letter, <span class="grad">For You</span></h1>
+    <p class="section-sub reveal in" style="margin:0 auto;">Click the envelope to open it.</p>
+  </header>
+
+  <section class="section" style="padding-top:0;">
+    <div class="section-inner">
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+          <div class="envelope-body"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-seal"><i class="fa-solid fa-heart"></i></div>
+        </div>
+        <p class="envelope-hint" id="envelope-hint"><i class="fa-solid fa-hand-pointer"></i> Tap to open</p>
+      </div>
+
+      <div class="letter-paper" id="letter-paper"><span id="letter-text"></span></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-mark">Made with ❤️ for Paylee</div>
+    <div class="footer-sub"><b>4</b> beautiful years of friendship — forever friends.</div>
+  </footer>
+
+  <div class="music-player glass">
+    <div class="disc" title="Play / pause"></div>
+    <div class="mp-info"><div class="mp-title">Our Song</div><div class="mp-bar"><div class="mp-bar-fill"></div></div></div>
+  </div>
+  <audio id="bg-audio" loop preload="none"><source src="audio/song.mp3" type="audio/mpeg"></audio>
+
+<script src="js/main.js"></script>
+<script>
+  const letterText = `Dear Paylee,
+
+Four years...
+
+It feels like yesterday when our friendship started.
+
+Today, it has become one of the most beautiful parts of my life.
+
+Thank you for every smile.
+Thank you for every laugh.
+Thank you for every conversation.
+Thank you for always standing beside me.
+
+We've shared countless memories, crazy moments, late-night talks,
+small fights, big laughs, and unforgettable experiences.
+
+No matter where life takes us, these four years will always remind me
+how lucky I am to have a friend like you.
+
+Some friendships fade with time.
+Ours only becomes stronger.
+
+Happy Friendship Day, Paylee.
+
+Here's to many more years of happiness, success, memories, and laughter.
+You'll always have a special place in my heart.
+
+Forever Friends ❤️`;
+
+  const envelope = document.getElementById('envelope');
+  const hint = document.getElementById('envelope-hint');
+  const paper = document.getElementById('letter-paper');
+  const textEl = document.getElementById('letter-text');
+  let opened = false;
+
+  envelope.addEventListener('click', ()=>{
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('open');
+    hint.style.opacity = '0';
+    setTimeout(()=>{
+      paper.classList.add('show');
+      typeLetter();
+    }, 700);
+  });
+
+  function typeLetter(){
+    let i = 0;
+    const speed = 16;
+    function step(){
+      if(i <= letterText.length){
+        textEl.textContent = letterText.slice(0, i);
+        i++;
+        setTimeout(step, speed);
+      }
+    }
+    step();
+  }
+</script>
+</body>
+</html>

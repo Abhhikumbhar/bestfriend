@@ -1,0 +1,43 @@
+.fh-order-summary {
+  padding: 1.5rem;
+  position: sticky;
+  top: 90px;
+}
+
+.fh-order-summary__title {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.fh-order-summary__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--surface-muted);
+  padding: 0.35rem 0;
+}
+
+.fh-order-summary__row--total {
+  color: var(--surface-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.fh-order-summary__hint {
+  font-size: 0.78rem;
+  color: var(--color-basil);
+  margin: 0.4rem 0 0;
+}
+
+.fh-order-summary__actions {
+  margin-top: 1.25rem;
+}
+.fh-order-summary__actions .btn {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .fh-order-summary {
+    position: static;
+  }
+}

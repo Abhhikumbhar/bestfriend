@@ -1,0 +1,52 @@
+/* ==========================================================================
+   FoodHub Design Tokens
+   Visual identity: "order ticket / receipt" — food cards read like stamped
+   kitchen tickets, order history reads like real paper receipts.
+   ========================================================================== */
+
+:root {
+  /* ---- Color palette --------------------------------------------------- */
+  --color-ink: #1f1b16;          /* charcoal — primary text, dark surfaces */
+  --color-paper: #fffbf5;        /* warm paper — light background */
+  --color-paper-dim: #f5efe4;    /* slightly deeper paper for panels */
+  --color-mango: #ff6b35;        /* primary CTA / brand accent */
+  --color-mango-dark: #e0551f;
+  --color-basil: #2e7d5b;        /* secondary / success / fresh */
+  --color-basil-dark: #235f45;
+  --color-chili: #d62828;        /* alerts / remove / errors */
+  --color-golden: #ffb627;       /* ratings, highlights */
+  --color-line: #e4dcc9;         /* hairline borders on paper */
+  --color-line-dark: #3a342b;    /* hairline borders on ink surfaces */
+  --color-muted: #86795f;        /* secondary text on paper */
+
+  /* ---- Typography --------------------------------------------------- */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* ---- Spacing / radius / shadow -------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-ticket: 0 2px 4px rgba(31, 27, 22, 0.06), 0 8px 24px rgba(31, 27, 22, 0.08);
+  --shadow-ticket-hover: 0 4px 10px rgba(31, 27, 22, 0.10), 0 16px 32px rgba(31, 27, 22, 0.14);
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Theme-aware surface variables (flipped in [data-theme="dark"]) */
+  --surface-bg: var(--color-paper);
+  --surface-panel: #ffffff;
+  --surface-text: var(--color-ink);
+  --surface-muted: var(--color-muted);
+  --surface-border: var(--color-line);
+}
+
+/* ---- Dark mode overrides ------------------------------------------------ */
+[data-theme='dark'] {
+  --surface-bg: #14110d;
+  --surface-panel: #1f1b16;
+  --surface-text: #fdf6ec;
+  --surface-muted: #b5a88c;
+  --surface-border: var(--color-line-dark);
+  --color-paper-dim: #241f18;
+}

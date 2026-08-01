@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Song — Paylee &amp; Me</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  .music-hero{ min-height:90vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:170px 20px 100px; text-align:center; position:relative; z-index:5; }
+  .album-art{
+    width:min(260px,60vw); aspect-ratio:1; border-radius:26px; position:relative; margin-bottom:40px;
+    background:conic-gradient(from 120deg, var(--purple), var(--pink), var(--blue), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 30px 80px -20px rgba(147,51,234,.6);
+    animation:spin-slow 18s linear infinite; animation-play-state:paused;
+  }
+  .album-art.playing{ animation-play-state:running; }
+  .album-art::after{ content:''; width:60%; height:60%; border-radius:50%; background:var(--void); display:flex; }
+  .album-art i{ position:absolute; font-size:34px; color:var(--ink-dim); }
+  @keyframes spin-slow{ to{ transform:rotate(360deg); } }
+  .full-controls{ display:flex; align-items:center; gap:26px; margin:34px 0 10px; }
+  .full-controls button{ font-size:20px; color:var(--ink-dim); transition:color .3s, transform .3s; }
+  .full-controls button:hover{ color:var(--pink-2); transform:scale(1.1); }
+  .full-controls .play-pause{ font-size:34px; color:var(--ink); }
+  .full-progress{ width:min(420px,84vw); height:5px; border-radius:5px; background:rgba(255,255,255,.12); position:relative; cursor:pointer; margin-top:20px; }
+  .full-progress-fill{ position:absolute; inset:0; width:0%; background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue)); border-radius:5px; }
+  .full-time{ display:flex; justify-content:space-between; width:min(420px,84vw); font-size:12px; color:var(--ink-faint); margin-top:8px; }
+  .visualizer{ display:flex; align-items:flex-end; gap:4px; height:50px; margin-top:34px; }
+  .visualizer span{ width:5px; border-radius:3px; background:linear-gradient(180deg,var(--pink),var(--purple)); height:8px; transition:height .18s ease; }
+  .song-name{ font-family:var(--font-display); font-size:22px; margin-top:4px; }
+  .song-artist{ color:var(--ink-faint); font-size:13px; margin-top:4px; letter-spacing:.5px; }
+</style>
+</head>
+<body>
+  <canvas id="aurora-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+  <div class="hearts-field"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span class="dot"></span> Paylee &amp; Me</a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html" data-transition>Home</a></li>
+      <li><a href="memories.html" data-transition>Memories</a></li>
+      <li><a href="journey.html" data-transition>Our Journey</a></li>
+      <li><a href="letter.html" data-transition>Letter</a></li>
+      <li><a href="surprises.html" data-transition>Surprises</a></li>
+      <li><a href="music.html" data-transition>Music</a></li>
+      <li><a href="wishes.html" data-transition>Wishes</a></li>
+      <li><a href="final.html" data-transition>Forever</a></li>
+    </ul>
+  </nav>
+
+  <section class="music-hero">
+    <p class="eyebrow reveal in">Page 06</p>
+    <div class="album-art" id="album-art"><i class="fa-solid fa-music"></i></div>
+    <h1 class="song-name">Our Song</h1>
+    <p class="song-artist">Add your track to <code>/audio/song.mp3</code></p>
+
+    <div class="full-controls">
+      <button id="btn-prev"><i class="fa-solid fa-backward-step"></i></button>
+      <button id="btn-play" class="play-pause"><i class="fa-solid fa-play"></i></button>
+      <button id="btn-next"><i class="fa-solid fa-forward-step"></i></button>
+      <button id="btn-mute"><i class="fa-solid fa-volume-high"></i></button>
+    </div>
+
+    <div class="full-progress" id="full-progress"><div class="full-progress-fill" id="full-fill"></div></div>
+    <div class="full-time"><span id="time-cur">0:00</span><span id="time-dur">0:00</span></div>
+
+    <div class="visualizer" id="visualizer"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-mark">Made with ❤️ for Paylee</div>
+    <div class="footer-sub"><b>4</b> beautiful years of friendship — forever friends.</div>
+  </footer>
+
+  <div class="music-player glass">
+    <div class="disc" title="Play / pause"></div>
+    <div class="mp-info"><div class="mp-title">Our Song</div><div class="mp-bar"><div class="mp-bar-fill"></div></div></div>
+  </div>
+  <audio id="bg-audio" loop preload="none"><source src="audio/song.mp3" type="audio/mpeg"></audio>
+
+<script src="js/main.js"></script>
+<script>
+  const audio = document.getElementById('bg-audio');
+  const albumArt = document.getElementById('album-art');
+  const btnPlay = document.getElementById('btn-play');
+  const btnMute = document.getElementById('btn-mute');
+  const fill = document.getElementById('full-fill');
+  const progress = document.getElementById('full-progress');
+  const timeCur = document.getElementById('time-cur');
+  const timeDur = document.getElementById('time-dur');
+  const viz = document.getElementById('visualizer');
+
+  for(let i=0;i<28;i++){ const bar = document.createElement('span'); viz.appendChild(bar); }
+  const bars = viz.querySelectorAll('span');
+
+  function fmt(s){ if(!isFinite(s)) return '0:00'; const m=Math.floor(s/60), sec=Math.floor(s%60); return `${m}:${sec.toString().padStart(2,'0')}`; }
+
+  function syncPlayIcon(){
+    const playing = !audio.paused;
+    albumArt.classList.toggle('playing', playing);
+    btnPlay.innerHTML = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+  }
+
+  btnPlay.addEventListener('click', ()=>{
+    if(audio.paused) audio.play().catch(()=>{}); else audio.pause();
+    syncPlayIcon();
+  });
+  btnMute.addEventListener('click', ()=>{
+    audio.muted = !audio.muted;
+    btnMute.innerHTML = audio.muted ? '<i class="fa-solid fa-volume-xmark"></i>' : '<i class="fa-solid fa-volume-high"></i>';
+  });
+  document.getElementById('btn-next').addEventListener('click', ()=>{ audio.currentTime = Math.min(audio.duration||0, audio.currentTime+10); });
+  document.getElementById('btn-prev').addEventListener('click', ()=>{ audio.currentTime = Math.max(0, audio.currentTime-10); });
+
+  progress.addEventListener('click', e=>{
+    const rect = progress.getBoundingClientRect();
+    const ratio = (e.clientX-rect.left)/rect.width;
+    if(audio.duration) audio.currentTime = ratio*audio.duration;
+  });
+
+  audio.addEventListener('timeupdate', ()=>{
+    if(audio.duration){ fill.style.width = (audio.currentTime/audio.duration*100)+'%'; }
+    timeCur.textContent = fmt(audio.currentTime);
+    timeDur.textContent = fmt(audio.duration);
+    syncPlayIcon();
+  });
+  audio.addEventListener('play', syncPlayIcon);
+  audio.addEventListener('pause', syncPlayIcon);
+
+  function animateViz(){
+    bars.forEach(b=>{
+      const h = (!audio.paused) ? (6+Math.random()*44) : 6;
+      b.style.height = h+'px';
+    });
+    requestAnimationFrame(animateViz);
+  }
+  animateViz();
+  syncPlayIcon();
+</script>
+</body>
+</html>

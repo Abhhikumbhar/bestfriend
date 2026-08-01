@@ -1,0 +1,21 @@
+.fh-theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border);
+  background: var(--surface-panel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.fh-theme-toggle:hover {
+  transform: rotate(15deg) scale(1.05);
+}
+
+.fh-theme-toggle__icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}

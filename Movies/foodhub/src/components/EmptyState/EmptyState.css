@@ -1,0 +1,29 @@
+.fh-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.fh-empty__icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  filter: grayscale(15%);
+}
+
+.fh-empty__title {
+  font-size: 1.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.fh-empty__message {
+  color: var(--surface-muted);
+  margin-bottom: 1.5rem;
+}
+
+.fh-empty__cta {
+  padding: 0.6rem 1.6rem;
+}

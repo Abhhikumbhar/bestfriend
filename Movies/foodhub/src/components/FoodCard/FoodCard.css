@@ -1,0 +1,103 @@
+.fh-food-card {
+  display: block;
+  color: var(--surface-text);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  height: 100%;
+}
+
+.fh-food-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-ticket-hover);
+}
+
+.fh-food-card__image-wrap {
+  position: relative;
+  height: 170px;
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.fh-food-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+.fh-food-card:hover .fh-food-card__image {
+  transform: scale(1.06);
+}
+
+.fh-food-card__category {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  background: rgba(255, 251, 245, 0.92);
+  color: var(--color-mango-dark);
+  border-color: var(--color-mango-dark);
+}
+
+.fh-food-card__body {
+  padding: 0 1rem 1rem;
+}
+
+.fh-food-card .ticket-perforation {
+  margin: 0 1rem;
+}
+
+.fh-food-card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.fh-food-card__name {
+  font-size: 1.05rem;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.fh-food-card__rating {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-golden);
+  background: rgba(255, 182, 39, 0.12);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-sm);
+}
+
+.fh-food-card__description {
+  font-size: 0.85rem;
+  color: var(--surface-muted);
+  margin: 0.4rem 0 0.8rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.fh-food-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fh-food-card__price {
+  font-size: 1.05rem;
+  color: var(--surface-text);
+}
+
+.fh-food-card__add {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+.fh-food-card__prep {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--surface-muted);
+  font-family: var(--font-mono);
+}

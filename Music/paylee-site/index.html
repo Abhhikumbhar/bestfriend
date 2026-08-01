@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Friendship Day, Paylee ❤️</title>
+<meta name="description" content="Four years of friendship, celebrated — a cinematic gift for Paylee.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-mark">Paylee ✦ 4 Years</div>
+    <div class="loader-thread"><div id="loader-fill"></div></div>
+    <div class="loader-text">Loading Memories…</div>
+    <div class="loader-percent"><span id="loader-percent">0</span>%</div>
+  </div>
+
+  <canvas id="aurora-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+  <div class="hearts-field"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span class="dot"></span> Paylee &amp; Me</a>
+    <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="index.html" data-transition>Home</a></li>
+      <li><a href="memories.html" data-transition>Memories</a></li>
+      <li><a href="journey.html" data-transition>Our Journey</a></li>
+      <li><a href="letter.html" data-transition>Letter</a></li>
+      <li><a href="surprises.html" data-transition>Surprises</a></li>
+      <li><a href="music.html" data-transition>Music</a></li>
+      <li><a href="wishes.html" data-transition>Wishes</a></li>
+      <li><a href="final.html" data-transition>Forever</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow hero-eyebrow" data-anim>✨ Friendship Day ✨</p>
+      <h1 class="hero-title" data-anim>Happy Friendship<br>Day, <span class="grad">Paylee</span> ❤️</h1>
+      <p class="hero-subtitle" data-anim>
+        Four years... <br class="br-mobile">
+        Countless memories... <br class="br-mobile">
+        Infinite laughter... <br class="br-mobile">
+        <em>Forever friends.</em>
+      </p>
+      <p class="hero-caption" data-anim>
+        Some people come into our lives for a reason, but you became one of the
+        most beautiful parts of mine. These four years have been filled with
+        happiness, crazy moments, late-night conversations, support, trust,
+        and memories I'll always treasure. Thank you for being my best friend.
+      </p>
+      <div class="hero-typed" data-anim>
+        <span id="typed-line"></span><span class="cursor-blink">|</span>
+      </div>
+      <a href="memories.html" data-transition class="btn btn-primary hero-cta" data-anim>
+        <span>Begin Our Journey</span> <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="scroll-hint"><span></span> scroll</div>
+  </header>
+
+  <!-- QUICK PREVIEW STRIP -->
+  <section class="section preview-strip">
+    <div class="section-inner">
+      <p class="eyebrow reveal">The story so far</p>
+      <h2 class="section-title reveal">Every page holds <span class="grad">a piece</span> of us.</h2>
+      <div class="preview-grid">
+        <a href="memories.html" data-transition class="preview-card glass reveal">
+          <span class="preview-num">01</span>
+          <h3>Memories</h3>
+          <p>Every photo, every frame we've collected together.</p>
+        </a>
+        <a href="journey.html" data-transition class="preview-card glass reveal">
+          <span class="preview-num">02</span>
+          <h3>Our Journey</h3>
+          <p>2022 to 2026 — how four years unfolded.</p>
+        </a>
+        <a href="letter.html" data-transition class="preview-card glass reveal">
+          <span class="preview-num">03</span>
+          <h3>The Letter</h3>
+          <p>An envelope. A letter. Everything I've never said enough.</p>
+        </a>
+        <a href="surprises.html" data-transition class="preview-card glass reveal">
+          <span class="preview-num">04</span>
+          <h3>Surprises</h3>
+          <p>A few playful things, just for you.</p>
+        </a>
+        <a href="wishes.html" data-transition class="preview-card glass reveal">
+          <span class="preview-num">05</span>
+          <h3>Wishes</h3>
+          <p>Everything you are to me, said four ways.</p>
+        </a>
+        <a href="final.html" data-transition class="preview-card glass reveal">
+          <span class="preview-num">06</span>
+          <h3>Forever</h3>
+          <p>Where this story doesn't end.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-mark">Made with ❤️ for Paylee</div>
+    <div class="footer-sub"><b>4</b> beautiful years of friendship — forever friends.</div>
+  </footer>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player glass">
+    <div class="disc" title="Play / pause"></div>
+    <div class="mp-info">
+      <div class="mp-title">Our Song</div>
+      <div class="mp-bar"><div class="mp-bar-fill"></div></div>
+    </div>
+  </div>
+  <audio id="bg-audio" loop preload="none">
+    <source src="audio/song.mp3" type="audio/mpeg">
+  </audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+<script src="js/main.js"></script>
+<script>
+  /* ---- Loader ---- */
+  (function(){
+    const fill = document.getElementById('loader-fill');
+    const pct = document.getElementById('loader-percent');
+    const loader = document.getElementById('loader');
+    let p = 0;
+    const timer = setInterval(()=>{
+      p += Math.random()*14;
+      if(p >= 100){ p = 100; clearInterval(timer); finish(); }
+      fill.style.setProperty('--p', p+'%');
+      fill.style.width = p+'%';
+      pct.textContent = Math.floor(p);
+    }, 180);
+    function finish(){
+      setTimeout(()=>{
+        loader.classList.add('hidden');
+        document.body.classList.add('loaded');
+      }, 350);
+    }
+  })();
+
+  /* ---- Hero entrance ---- */
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('[data-anim]').forEach((el,i)=>{
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(28px)';
+      setTimeout(()=>{
+        el.style.transition = 'opacity 1s cubic-bezier(.16,.84,.44,1), transform 1s cubic-bezier(.16,.84,.44,1)';
+        el.style.opacity = 1;
+        el.style.transform = 'translateY(0)';
+      }, 1500 + i*160);
+    });
+  });
+
+  /* ---- Typed tagline ---- */
+  if(window.Typed){
+    setTimeout(()=>{
+      new Typed('#typed-line', {
+        strings:['❤️ 4 Years • Infinite Memories • Forever Friends ❤️'],
+        typeSpeed:38, showCursor:false, loop:false
+      });
+    }, 2400);
+  }
+</script>
+</body>
+</html>

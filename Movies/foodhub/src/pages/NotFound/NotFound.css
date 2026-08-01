@@ -1,0 +1,29 @@
+.fh-notfound {
+  display: flex;
+  justify-content: center;
+  padding: 5rem 1rem;
+}
+
+.fh-notfound__ticket {
+  max-width: 420px;
+  text-align: center;
+  padding: 3rem 2rem;
+  transform: rotate(-1.5deg);
+}
+
+.fh-notfound__stamp {
+  color: var(--color-chili);
+  border-color: var(--color-chili);
+  margin-bottom: 1rem;
+}
+
+.fh-notfound__code {
+  font-size: 4rem;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.fh-notfound__message {
+  color: var(--surface-muted);
+  margin: 1.25rem 0 1.5rem;
+}

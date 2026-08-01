@@ -1,0 +1,71 @@
+.fh-hero {
+  padding: 3.5rem 0 2.5rem;
+  background: linear-gradient(180deg, var(--color-paper-dim) 0%, var(--surface-bg) 100%);
+  overflow: hidden;
+}
+
+.fh-hero__inner {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.fh-hero__title {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0.5rem 0 1rem;
+}
+
+.fh-hero__title-accent {
+  color: var(--color-mango);
+  font-style: italic;
+}
+
+.fh-hero__subtitle {
+  color: var(--surface-muted);
+  font-size: 1.05rem;
+  max-width: 460px;
+  margin-bottom: 1.5rem;
+}
+
+/* Decorative order-ticket card, tilted slightly like a stub pulled off a pad */
+.fh-hero__ticket {
+  background: #fff;
+  color: var(--color-ink);
+  border-radius: var(--radius-md);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-ticket-hover);
+  font-family: var(--font-mono);
+  transform: rotate(2.5deg);
+  transition: transform var(--transition-base);
+  justify-self: end;
+  width: 100%;
+  max-width: 300px;
+}
+.fh-hero__ticket:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.fh-hero__ticket-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.2rem 0;
+}
+
+.fh-hero__ticket-total {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-mango-dark);
+}
+
+@media (max-width: 860px) {
+  .fh-hero__inner {
+    grid-template-columns: 1fr;
+  }
+  .fh-hero__ticket {
+    justify-self: center;
+    transform: rotate(1deg);
+  }
+}
